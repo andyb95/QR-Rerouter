@@ -10,22 +10,20 @@
   </style>
 </head>
 <body>
-  <div class="msg" id="msg">Please scan again at 9:50am.</div>
+  <div class="msg" id="msg">Redirecting...</div>
   <script>
     // QR Code 3
-    // 9:50am → https://docs.google.com/forms/d/e/1FAIpQLSe5onJRfmKleKChASTbvY7thf-C_wb0pIWVmULabqj4C9agBw/viewform?usp=dialog
-    // 10:50am → https://docs.google.com/forms/d/e/1FAIpQLSc6Nymq5CszvFATFCx54TB7IW8SFi0lI5-4y0Sp3WGRsl0yng/viewform?usp=dialog
-    // Before 9:50am → show message "Please scan again at 9:50am"
+    // Weeks 1, 3, 5 → Relief Society/Priesthood https://docs.google.com/forms/d/e/1FAIpQLSe5onJRfmKleKChASTbvY7thf-C_wb0pIWVmULabqj4C9agBw/viewform?usp=dialog
+    // Weeks 2, 4   → Sunday School https://docs.google.com/forms/d/e/1FAIpQLSc6Nymq5CszvFATFCx54TB7IW8SFi0lI5-4y0Sp3WGRsl0yng/viewform?usp=dialog
     var now = new Date();
-    var h = now.getHours(), m = now.getMinutes();
-    var mins = h * 60 + m;
+    var weekOfMonth = Math.ceil(now.getDate() / 7);
 
-    if (mins >= 10 * 60 + 50) {
-      window.location.replace("https://docs.google.com/forms/d/e/1FAIpQLSc6Nymq5CszvFATFCx54TB7IW8SFi0lI5-4y0Sp3WGRsl0yng/viewform?usp=dialog");
-    } else if (mins >= 9 * 60 + 50) {
+    if (weekOfMonth % 2 === 1) {
+      // Priesthood/Relief Society
       window.location.replace("https://docs.google.com/forms/d/e/1FAIpQLSe5onJRfmKleKChASTbvY7thf-C_wb0pIWVmULabqj4C9agBw/viewform?usp=dialog");
     } else {
-      document.getElementById('msg').textContent = "Please scan again at 9:50am.";
+      // Sunday School
+      window.location.replace("https://docs.google.com/forms/d/e/1FAIpQLSc6Nymq5CszvFATFCx54TB7IW8SFi0lI5-4y0Sp3WGRsl0yng/viewform?usp=dialog");
     }
   </script>
 </body>

@@ -10,20 +10,10 @@
   </style>
 </head>
 <body>
-  <div class="msg" id="msg">Please scan again at 9:50am.</div>
+  <div class="msg" id="msg">Redirecting...</div>
   <script>
-    // QR Code 1
-    // 9:50am → https://docs.google.com/forms/d/e/1FAIpQLScUYsNXHwm8gb0AFaxx1lvuPjFGM9JAzn69Tuhn1YOmE7B83g/viewform?usp=dialog
-    // Before 9:50am → show message "Please scan again at 9:50am"
-    var now = new Date();
-    var h = now.getHours(), m = now.getMinutes();
-    var mins = h * 60 + m;
-
-    if (mins >= 9 * 60 + 50) {
-      window.location.replace("https://docs.google.com/forms/d/e/1FAIpQLScUYsNXHwm8gb0AFaxx1lvuPjFGM9JAzn69Tuhn1YOmE7B83g/viewform?usp=dialog");
-    } else {
-      document.getElementById('msg').textContent = "Please scan again at 9:50am.";
-    }
+    // Youth Form
+    window.location.replace("https://docs.google.com/forms/d/e/1FAIpQLScUYsNXHwm8gb0AFaxx1lvuPjFGM9JAzn69Tuhn1YOmE7B83g/viewform?usp=dialog");
   </script>
 </body>
 </html>
